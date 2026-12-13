@@ -1,1 +1,34 @@
+- CREATE-2 EC2 instances
+- connect ec2 instances to mobexterm or putty
+- change hostname
+  hostnamectl set-hostname server
+  hostnamectl set-hostname client
+
+==> server <==
+sudo dnf install -y nfs-utils
+sudo mkdir -p /srv/share
+sudo chmod 777 /srv/sharesudo 
+vim /etc/exports
+      ===>add :    /srv/share 172.31.21.173(rw,sync,no_subtree_check)
+                              {private ip another server}
+sudo exportfs -ra      ==============> sudo exportfs -ra ante nuvvu /etc/exports lo chesina changes ni reload chesav
+sudo systemctl enable --now nfs-server
+sudo exportfs -v  =======> Export kanipisthundha verify cheyyi.
+hostname -I
+
+==> Client <==
+sudo dnf install -y nfs-utils
+showmount -e <SERVER_PRIVATE_IP>
+sudo mkdir /mnt/share
+sudo mount -t nfs <server-A-ip>:/srv/share /mnt/share
+df -h /mnt/share
+
+
+===> Create a file on Server B and see it on Server A.
+
+Security group ip ki access undhi ah port ani check cheyataniki
+nc -zv <server_ip> <port>
+install:
+sudo dnf install -y nmap-ncat
+nc -zv 172.31.24.37 2049
 
