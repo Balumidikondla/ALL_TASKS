@@ -1,3 +1,7 @@
+=======================================>/etc/exports controls NFS exports on the server, while /etc/fstab is used on the client for persistent mounts.
+
+
+
 # NFS Server and Client Setup on AWS EC2
 
 ## Project Overview
@@ -166,6 +170,16 @@ sudo mount -t nfs <server-A-ip>:/srv/share /mnt/share
 df -h /mnt/share
 
 go to server terminal page  and check ==> ls -l /srv/share
+
+
+How to make perminent:-
+-----------------------
+sudo vi /etc/fstab
+      ==> 172.31.24.37:/srv/share /mnt/share nfs defaults,_netdev 0 0
+
+
+
+
 
 ===> Create a file on Server B and see it on Server A.
 
