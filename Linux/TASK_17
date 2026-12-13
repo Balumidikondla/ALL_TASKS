@@ -1,3 +1,145 @@
+# NFS Server and Client Setup on AWS EC2
+
+## Project Overview
+
+This project demonstrates the configuration of an NFS (Network File System) server and client using two Amazon Linux EC2 instances in AWS.
+
+The objective was to share a directory from the NFS server and access it from the NFS client over the private network.
+
+---
+
+## Environment
+
+- AWS EC2 Instances
+- Amazon Linux 2023
+- NFS Utilities (nfs-utils)
+- Private IP Communication
+
+### Infrastructure
+
+| Instance | Role |
+|-----------|--------|
+| Server | NFS Server |
+| Client | NFS Client |
+
+---
+
+## Configuration Steps
+
+### 1. Install NFS Utilities
+
+Installed NFS utilities on both server and client.
+
+### 2. Create Shared Directory
+
+Created the shared directory on the server:
+
+```bash
+sudo mkdir -p /srv/share
+```
+
+### 3. Configure NFS Export
+
+Updated `/etc/exports`:
+
+```bash
+/srv/share 172.31.17.46(rw,sync,no_subtree_check)
+```
+
+Applied the configuration:
+
+```bash
+sudo exportfs -ra
+```
+
+### 4. Verify Export
+
+Verified the exported directory:
+
+```bash
+sudo exportfs -v
+```
+
+### 5. Start NFS Service
+
+```bash
+sudo systemctl enable --now nfs-server
+```
+
+### 6. Mount the Share on Client
+
+```bash
+sudo mount -t nfs <SERVER_PRIVATE_IP>:/srv/share /mnt/nfs
+```
+
+### 7. Test the Mount
+
+Created a test file from the client:
+
+```bash
+echo "Hello NFS" | sudo tee /mnt/nfs/test.txt
+```
+
+Verified it on the server:
+
+```bash
+cat /srv/share/test.txt
+```
+
+Output:
+
+```text
+Hello NFS
+```
+
+---
+
+## Screenshots
+
+### Export Configuration
+
+![Export Configuration](images/server-exports.png)
+
+### Export Verification
+
+![Export Verification](images/exportfs-output.png)
+
+### Client Mount
+
+![Client Mount](images/client-mount.png)
+
+### Test File Creation
+
+![Test File Creation](images/test-file-created.png)
+
+### Verification on Server
+
+![Verification on Server](images/success-proof.png)
+
+---
+
+## Result
+
+✅ Successfully configured NFS Server and Client on AWS EC2.
+
+✅ Shared directory exported from server.
+
+✅ Client mounted the NFS share successfully.
+
+✅ File created on the client was visible and accessible on the server.
+
+---
+
+## Learning Outcomes
+
+- NFSPrivate Networking
+- Service Verification and Troubleshooting
+
+
+
+
+
+
 - CREATE-2 EC2 instances
 - connect ec2 instances to mobexterm or putty
 - change hostname
