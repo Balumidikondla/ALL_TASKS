@@ -23,6 +23,7 @@ sudo mkdir /mnt/share
 sudo mount -t nfs <server-A-ip>:/srv/share /mnt/share
 df -h /mnt/share
 
+go to server terminal page  and check ==> ls -l /srv/share
 
 ===> Create a file on Server B and see it on Server A.
 
@@ -31,4 +32,7 @@ nc -zv <server_ip> <port>
 install:
 sudo dnf install -y nmap-ncat
 nc -zv 172.31.24.37 2049
+
+
+
 
