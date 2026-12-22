@@ -69,7 +69,7 @@ docker ps -a
 Successfully practiced Docker container lifecycle operations, including checking logs, accessing containers, stopping, restarting, and deleting containers.
 
 ## SCREEN SHOTS
-![Running Containers](screenshots/history.png)
-![Running Containers](screenshots/container_in.png)
+![Running Containers](Screenshots/history.png)
+![Running Containers](Screenshots/container_in.png)
 
 
