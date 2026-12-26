@@ -75,7 +75,7 @@ Update the Dockerfile to use a lightweight Python image and a non-root user.
 - CMD: Starts the Python application.
 
 ### Screenshot
-![Dockerfile](screenshots/dockerfile(2).png)
+![Dockerfile](screenshots/dockerfile(2).png).
 
 ## 🛠️ Step 4: Build the Optimized Docker Image
 
