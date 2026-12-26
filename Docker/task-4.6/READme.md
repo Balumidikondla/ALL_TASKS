@@ -170,27 +170,9 @@ Add your screenshots inside the `screenshots` folder.
 ### 2. Table Created and Data Inserted
 ![Data Inserted](screenshots/data_inserted.png)
 
-### 3. Data Verification
-![Data Verification](screenshots/data_verification.png)
 
-### 4. Container Deleted
-![Container Deleted](screenshots/container_deleted.png)
-
-### 5. Docker Volume Created
-![Volume Created](screenshots/volume_Inserted into Volume
-screenshots/volume_data_inserted.png
-
-### 8. Container Deleted Again
-screenshots/container_removed.png
-
-### 9. Container Recreated
-screenshots/container_recreated.png
-
-### 10. Data Recovered Successfully
-screenshots/data_recovered.png
-
-### 11. Docker Volumes Listed
-screenshots/volume_list.png
+### 11. Docker all
+![all_data](screenshots/all.png)
 
 ---
 
