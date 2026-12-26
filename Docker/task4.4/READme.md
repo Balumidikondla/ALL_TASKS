@@ -131,10 +131,9 @@ Hello from ProEdge
 ![Dockerfile](screenshots/dockerfile.png)
 
 ### 3. Docker Image
-![Docker Image](screenshots/dockercontainer_running.png
+![Docker Image](screenshots/all.png)
 
-### 5. Health Check
-screenshots/health_check.png
+
 
 ## What I Learned
 
